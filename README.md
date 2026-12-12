@@ -4,7 +4,7 @@ Azərbaycan dilinə uyğunlaşdırılmış 7B parametrli açıq model: `Qwen2.5-
 
 *A QLoRA fine-tune of Qwen2.5-7B-Instruct for Azerbaijani, trained on synthetic data from gemma3:27b on free Kaggle T4 GPUs.*
 
-## Nəticələr
+## Nəticələr (v1)
 
 | Göstərici | Dəyər |
 |---|---|
@@ -20,7 +20,7 @@ Azərbaycan dilinə uyğunlaşdırılmış 7B parametrli açıq model: `Qwen2.5-
 
 ```
 gemma3:27b (Ollama, 2x T4)
-        │  60 toxum sual → ~300 sintetik cüt
+        │  160 toxum sual → 1000 sintetik cüt (v2; v1: 300)
         ▼
 02_DataGen_AZ.ipynb ──────────► HF dataset: az-sft-v1
                                         │
@@ -44,8 +44,8 @@ Notebook-lar bir-biri ilə birbaşa əlaqə saxlamır — yeganə ötürmə kana
 | Fayl | Nədir |
 |---|---|
 | `AzGPU_Kaggle.ipynb` | Sınaq notebook-u: Ollama + gemma3:27b + SDXL-Turbo (uğurla keçdi) |
-| `02_DataGen_AZ.ipynb` | 60 toxum sualdan sintetik data; dedupe; hər 25-də HF-a upload; resume |
-| `03_QLoRA_Train.ipynb` | QLoRA train + checkpoint-resume + adapter/GGUF export + Ollama serve |
+| `02_DataGen_AZ.ipynb` | 160 toxum sualdan 1000 sintetik data (v2); dedupe; hər 50-də HF-a upload; resume |
+| `03_QLoRA_Train.ipynb` | QLoRA train — 3 epoch, validation seti, checkpoint-resume, GGUF export, Ollama serve (v2) |
 | `04_Export_GGUF.ipynb` | Adapter-dən GGUF bərpası və HF-a yükləmə (təkrar export üçün) |
 | `ADIMLAR.md` | Addım-addım runbook (Kaggle UI daxil, hər mərhələnin gözlənilən çıxışı) |
 | `docs/screenshots/` | İşin gedişatından ekran görüntüləri |
@@ -164,7 +164,7 @@ Kaggle limitləri: 30 saat/həftə GPU, 12 saat/sessiya, disk sessiya ilə silin
 
 ## Yol xəritəsi
 
-- [ ] Data: `TARGET = 1000`, 2–3 epoch
+- [ ] Data: `TARGET = 1000`, 3 epoch, validation seti (v2 notebook-ları hazırdır)
 - [ ] Eval set (30–50 sual) və dövrdən-dövrəyə müqayisə
 - [ ] Markdown artefaktlarının datadan təmizlənməsi
 - [ ] RAG (Azərbaycanca Vikipediya)

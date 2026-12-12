@@ -7,8 +7,9 @@
 | Fayl | Nədir |
 |---|---|
 | `AzGPU_Kaggle.ipynb` | Sınaq: gemma3:27b chat + SDXL-Turbo (işlədi ✅) |
-| `02_DataGen_AZ.ipynb` | Sintetik Azərbaycan datası: gemma3:27b ilə ~300 sual-cavab |
-| `03_QLoRA_Train.ipynb` | Öz model: Qwen 2.5 7B QLoRA + checkpoint + GGUF + Ollama |
+| `02_DataGen_AZ.ipynb` | Sintetik Azərbaycan datası: gemma3:27b ilə 1000 sual-cavab (v2) |
+| `03_QLoRA_Train.ipynb` | Öz model: Qwen 2.5 7B QLoRA, 3 epoch + checkpoint + GGUF + Ollama (v2) |
+| `04_Export_GGUF.ipynb` | Adapter-dən GGUF bərpası və HF-a yükləmə (lazım olduqda) |
 | `ADIMLAR.md` | Bu fayl — sənin manual addımların |
 
 ## SƏNİN ADDIMLARIN (yalnız bunlar)
@@ -92,23 +93,23 @@ Hər hüceyrədə `Shift + Enter`. Gözlənilən vaxtlar:
    - Value: (kopyaladığın token)
    (Secret **hər notebook üçün ayrıca** əlavə olunur — 02-də və 03-də də təkrar əlavə et)
 
-### 02_DataGen_AZ.ipynb — sintetik data (≈2-4 saat)
+### 02_DataGen_AZ.ipynb — sintetik data (≈6-8 saat, 1000 cüt)
 1. Yeni notebook → **File → Import Notebook** → `02_DataGen_AZ.ipynb`
 2. Accelerator GPU T4 x2 + Internet On
 3. Hüceyrələri sıra ilə işə sal — data tədricən HF-a yüklənir
 4. Sessiya kəsilsə: yenidən aç, 2-5-ci hüceyrələri işə sal → davam edir, təkrar yazmır
 5. Bitəndə: **Quick Save** + **⏻**
 
-### 03_QLoRA_Train.ipynb — train (≈30-90 dəq)
+### 03_QLoRA_Train.ipynb — train (≈60-90 dəq, 3 epoch)
 1. Yeni notebook → import `03_QLoRA_Train.ipynb`
 2. Accelerator GPU T4 x2 + Internet On
 3. Hüceyrələri sıra ilə işə sal
-4. Checkpoint-lər hər 50 addımda HF-a gedir — sessiya kəsilsə itki yoxdur, resume avtomatikdir
+4. Checkpoint-lər hər 100 addımda HF-a gedir — sessiya kəsilsə itki yoxdur, resume avtomatikdir
 5. Sonda `ollama run az-qwen7b ...` ilə **öz modelini** test et
 6. **Quick Save** + **⏻**
 
 ### Quota
-30 saat/həftə: data ~2-4 saat + train ~1 saat → həftədə 3-5 cəhd rahat sığır.
+30 saat/həftə: data ~6-8 saat + train ~1-1.5 saat → həftədə 2-3 cəhd sığır.
 
 ## Tam runbook (başdan sona)
 
@@ -123,8 +124,8 @@ Hər hüceyrədə `Shift + Enter`. Gözlənilən vaxtlar:
 | 2 | Notebook menyusu | **File → Import Notebook** → `02_DataGen_AZ.ipynb` (replace draft) |
 | 3 | Sağ panel | Accelerator = **GPU T4 x2** → Turn on; Internet = **On** |
 | 4 | Add-ons | → **Secrets** → HF_TOKEN əlavə et |
-| 5 | Hüceyrələr | 1→6 sıra ilə. Yoxla: 5-də `HF user: ...`, 6-da `Toxum sayı: 60 | Hədəf: 300` |
-| 6 | Hüceyrə 7 | Əsas iş (2-4 saat). Progress bar dolur, hər 25-də HF-a yükləyir |
+| 5 | Hüceyrələr | 1→6 sıra ilə. Yoxla: 5-də `HF user: ...`, 6-da `Toxum sayı: 160 | Hədəf: 1000` |
+| 6 | Hüceyrə 7 | Əsas iş (6-8 saat). Progress bar dolur, hər 50-də HF-a yükləyir |
 | 7 | Hüceyrə 8-9 | HF linkini göstərir, Ollama dayanır |
 | 8 | Bitəndə | **Quick Save** → **⏻** |
 
@@ -147,8 +148,8 @@ Cavablar Azərbaycancadırsa və suala uyğundursa — data hazırdır.
 | 1 | kaggle.com/code | **New Notebook** → ad: `az-train` |
 | 2 | Notebook menyusu | **File → Import Notebook** → `03_QLoRA_Train.ipynb` |
 | 3 | Sağ panel + Add-ons | GPU T4 x2, Internet On, Secrets → HF_TOKEN |
-| 4 | Hüceyrələr | Sıra ilə. Yoxla: 4-də `Nümunə sayı: 300`, 5-də `Resume: None` |
-| 5 | Hüceyrə 9 | Train: loss azalır, hər 50 addımda checkpoint HF-a gedir |
+| 4 | Hüceyrələr | Sıra ilə. Yoxla: 4-də `Nümunə sayı: 1000` (azdırsa xəbərdarlıq çıxır), 5-də `Resume: None` |
+| 5 | Hüceyrə 9 | Train: loss azalır, eval loss da hesablanır, hər 100 addımda checkpoint HF-a gedir |
 | 6 | Hüceyrə 10 | Eval: 3 suala Azərbaycanca cavab |
 | 7 | Hüceyrə 12-13 | ~4.7GB `.gguf` faylı yaranır |
 | 8 | Hüceyrə 14-16 | Ollama ilə `az-qwen7b` işə düşür |
