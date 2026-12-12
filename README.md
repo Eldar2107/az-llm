@@ -51,7 +51,7 @@ Notebook-lar bir-biri ilə birbaşa əlaqə saxlamır — yeganə ötürmə kana
 
 ## Artefaktlar (Hugging Face)
 
-Repolar **private**-dir, tələb əsasında açılır:
+Repolar Hugging Face-də açıqdır:
 
 - Dataset: https://huggingface.co/datasets/Eldar21/az-sft-v1
 - LoRA adapter: https://huggingface.co/Eldar21/az-qwen7b-adapter
