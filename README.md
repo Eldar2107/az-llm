@@ -46,6 +46,7 @@ Notebook-lar bir-biri ilə birbaşa əlaqə saxlamır — yeganə ötürmə kana
 | `AzGPU_Kaggle.ipynb` | Sınaq notebook-u: Ollama + gemma3:27b + SDXL-Turbo (uğurla keçdi) |
 | `02_DataGen_AZ.ipynb` | 60 toxum sualdan sintetik data; dedupe; hər 25-də HF-a upload; resume |
 | `03_QLoRA_Train.ipynb` | QLoRA train + checkpoint-resume + adapter/GGUF export + Ollama serve |
+| `04_Export_GGUF.ipynb` | Adapter-dən GGUF bərpası və HF-a yükləmə (təkrar export üçün) |
 | `ADIMLAR.md` | Addım-addım runbook (Kaggle UI daxil, hər mərhələnin gözlənilən çıxışı) |
 | `docs/screenshots/` | İşin gedişatından ekran görüntüləri |
 
@@ -113,8 +114,10 @@ Q4_K_M (4.7 GB) 6 GB VRAM-a çətinliklə sığır — `num_ctx 2048` tövsiyə 
 
 ```powershell
 pip install -U huggingface_hub
-hf download Eldar21/az-qwen7b-gguf --local-dir "$env:USERPROFILE\models\az-qwen7b" --token <HF_TOKEN>
+hf download Eldar21/az-qwen7b-gguf --include "*.gguf" --local-dir "$env:USERPROFILE\models\az-qwen7b" --token <HF_TOKEN>
 ```
+
+Repo-da GGUF ilə yanaşı birləşdirilmiş fp16 model də var (~15 GB); `--include "*.gguf"` yalnız GGUF-u endirir.
 
 `Modelfile`:
 
