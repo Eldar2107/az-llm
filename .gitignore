@@ -1,0 +1,14 @@
+# Model faylları
+*.gguf
+*.safetensors
+*.bin
+checkpoint-*/
+
+# Kaggle / Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Sekretlər
+.env
+.env.*
