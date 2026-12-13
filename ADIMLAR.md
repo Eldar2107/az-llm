@@ -100,12 +100,12 @@ Hər hüceyrədə `Shift + Enter`. Gözlənilən vaxtlar:
 4. Sessiya kəsilsə: yenidən aç, 2-5-ci hüceyrələri işə sal → davam edir, təkrar yazmır
 5. Bitəndə: **Quick Save** + **⏻**
 
-### 03_QLoRA_Train.ipynb — train (≈60-90 dəq, 3 epoch)
+### 03_QLoRA_Train.ipynb — train (≈80 dəq, 3 epoch, ~729 addım)
 1. Yeni notebook → import `03_QLoRA_Train.ipynb`
 2. Accelerator GPU T4 x2 + Internet On
 3. Hüceyrələri sıra ilə işə sal
-4. Checkpoint-lər hər 100 addımda HF-a gedir — sessiya kəsilsə itki yoxdur, resume avtomatikdir
-5. Sonda `ollama run az-qwen7b ...` ilə **öz modelini** test et
+4. Checkpoint-lər hər 100 addımda HF-a gedir. **İlk 1000-data run-ında `FRESH_RUN = True` olmalıdır** (köhnə checkpoint-lərə yapışmasın); yeni run kəsilərsə `FRESH_RUN = False` edib davam et
+5. Sonda `ollama run az-qwen7b-v2 ...` ilə **öz modelini** test et; 14-cü hüceyrə GGUF-u HF-a yükləyir
 6. **Quick Save** + **⏻**
 
 ### Quota
@@ -124,9 +124,9 @@ Hər hüceyrədə `Shift + Enter`. Gözlənilən vaxtlar:
 | 2 | Notebook menyusu | **File → Import Notebook** → `02_DataGen_AZ.ipynb` (replace draft) |
 | 3 | Sağ panel | Accelerator = **GPU T4 x2** → Turn on; Internet = **On** |
 | 4 | Add-ons | → **Secrets** → HF_TOKEN əlavə et |
-| 5 | Hüceyrələr | 1→6 sıra ilə. Yoxla: 5-də `HF user: ...`, 6-da `Toxum sayı: 160 | Hədəf: 1000` |
-| 6 | Hüceyrə 7 | Əsas iş (6-8 saat). Progress bar dolur, hər 50-də HF-a yükləyir |
-| 7 | Hüceyrə 8-9 | HF linkini göstərir, Ollama dayanır |
+| 5 | Hüceyrələr | 1→5 sıra ilə. Yoxla: 4-də `HF user: ...`, 5-də `Toxum sayı: 160 | Hədəf: 1000` |
+| 6 | Hüceyrə 6 | Əsas iş (6-8 saat). Progress bar dolur, hər 50-də HF-a yükləyir |
+| 7 | Hüceyrə 7-8 | HF linkini göstərir, Ollama dayanır |
 | 8 | Bitəndə | **Quick Save** → **⏻** |
 
 **Test (02):** HF linkini brauzerdə aç → `az_sft_v1.jsonl` görünməlidir. Notebook-da əlavə hüceyrədə:
@@ -148,20 +148,33 @@ Cavablar Azərbaycancadırsa və suala uyğundursa — data hazırdır.
 | 1 | kaggle.com/code | **New Notebook** → ad: `az-train` |
 | 2 | Notebook menyusu | **File → Import Notebook** → `03_QLoRA_Train.ipynb` |
 | 3 | Sağ panel + Add-ons | GPU T4 x2, Internet On, Secrets → HF_TOKEN |
-| 4 | Hüceyrələr | Sıra ilə. Yoxla: 4-də `Nümunə sayı: 1000` (azdırsa xəbərdarlıq çıxır), 5-də `Resume: None` |
-| 5 | Hüceyrə 9 | Train: loss azalır, eval loss da hesablanır, hər 100 addımda checkpoint HF-a gedir |
-| 6 | Hüceyrə 10 | Eval: 3 suala Azərbaycanca cavab |
-| 7 | Hüceyrə 12-13 | ~4.7GB `.gguf` faylı yaranır |
-| 8 | Hüceyrə 14-16 | Ollama ilə `az-qwen7b` işə düşür |
+| 4 | Hüceyrələr | Sıra ilə. Yoxla: 3-də `Nümunə sayı: 1000` (azdırsa xəbərdarlıq çıxır), 4-də `Resume: None` |
+| 5 | Hüceyrə 8 | Train: loss azalır, eval loss da hesablanır, hər 100 addımda checkpoint HF-a gedir |
+| 6 | Hüceyrə 9 | Eval: 3 suala Azərbaycanca cavab |
+| 7 | Hüceyrə 10-11 | ~4.7GB `.gguf` faylı yaranır və `/kaggle/working`-ə kopyalanır |
+| 8 | Hüceyrə 12-14 | Ollama ilə `az-qwen7b-v2` işə düşür, GGUF HF-a yüklənir |
 | 9 | Bitəndə | **Quick Save** → **⏻** |
 
-**Test (03):** 10-cu hüceyrədə cavablar Azərbaycancadırsa, 16-cı hüceyrədə `ollama run az-qwen7b` cavab verirsə — model hazırdır. Müqayisə üçün eyni sualı `gemma3:27b`-yə də ver.
+**Test (03):** 9-cu hüceyrədə cavablar Azərbaycancadırsa, 13-cü hüceyrədə `ollama run az-qwen7b-v2` cavab verirsə — model hazırdır. Müqayisə üçün eyni sualı `gemma3:27b`-yə də ver.
 
 ### Sessiya kəsilsə
 - 02: yeni sessiyada hüceyrə 2→5 işə sal → qaldığı yerdən davam edir
-- 03: yeni sessiyada hüceyrə 2→8 işə sal → 5-ci hüceyrə `Resume: checkpoint-...` göstərib davam edəcək
+- 03: yeni sessiyada 4-cü hüceyrədə `FRESH_RUN = False` et, hüceyrə 2→8 işə sal → `Resume: checkpoint-...` göstərib davam edir
 
-## Nəticə (12.12.2026 — ilk tam dövr bitdi)
+## Nəticələr
+
+### v2 — 13.12.2026 (cari model)
+
+| Artefakt | Harada |
+|---|---|
+| 1000 sintetik sual-cavab | `Eldar21/az-sft-v1` (dataset) |
+| LoRA adapter | `Eldar21/az-qwen7b-v2-adapter` |
+| Checkpoint-lər (hər 100 addımda) | `Eldar21/az-qwen7b-v2-ckpt` |
+| GGUF Q4_K_M (4.68GB) | `Eldar21/az-qwen7b-v2-gguf` |
+
+Train: 970 train / 30 eval nümunəsi, 729 addım, 1:20:16. Train loss 1.106 → 0.527; val loss 1.151 → 0.971 (monoton enir — overfit yox). Ollama-da `az-qwen7b-v2` Azərbaycanca cavab verir; v1-dən nəzərəçarpan yaxşıdır, amma hələ istehsal səviyyəsi deyil.
+
+### v1 — 12.12.2026 (ilk tam dövr)
 
 | Artefakt | Harada |
 |---|---|
@@ -170,9 +183,8 @@ Cavablar Azərbaycancadırsa və suala uyğundursa — data hazırdır.
 | Checkpoint-lər (50 addımda bir) | `Eldar21/az-qwen7b-ckpt` |
 | GGUF Q4_K_M (~4.7GB) | `Eldar21/az-qwen7b-gguf` |
 
-Train: 75 addım, loss 1.67 → 1.24, 6:18. Ollama-da `az-qwen7b` Azərbaycanca cavab verir.
-Keyfiyyət hələ zəif (300 nümunə, 1 epoch) — növbəti dövrədə data və epoch artırılacaq.
+Train: 75 addım, loss 1.67 → 1.24, 6:18. Ollama-da `az-qwen7b` Azərbaycanca cavab verir; qrammatik səhvlər var idi.
 
 ## Sonra nə?
 
-02 → 03 işlədikdən sonra: eval setini genişləndirmək, daha çox data (`TARGET = 500/1000`), RAG, və Level 1 kiçik model (3050-də). Xəta/log olsa — mənə göndər, düzəldərəm.
+v2 bitdi. Növbəti: eval seti (30–50 sual) + insan qiymətləndirməsi, RAG, mini DPO, və Level 1 kiçik model (3050-də). Xəta/log olsa — mənə göndər, düzəldərəm.

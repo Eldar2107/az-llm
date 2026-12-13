@@ -6,6 +6,9 @@ REPOS = [
     ('model', 'Eldar21/az-qwen7b-adapter'),
     ('model', 'Eldar21/az-qwen7b-ckpt'),
     ('dataset', 'Eldar21/az-sft-v1'),
+    ('model', 'Eldar21/az-qwen7b-v2-gguf'),
+    ('model', 'Eldar21/az-qwen7b-v2-adapter'),
+    ('model', 'Eldar21/az-qwen7b-v2-ckpt'),
 ]
 
 token = input('HF token (yapışdır, Enter): ').strip()
